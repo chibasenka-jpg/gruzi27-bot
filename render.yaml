@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: gruzi27-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: AMADEUS_CLIENT_ID
+        sync: false
+      - key: AMADEUS_CLIENT_SECRET
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: TARGET_RUB
+        value: "15000"
+      - key: CHECK_EVERY_HOURS
+        value: "6"
